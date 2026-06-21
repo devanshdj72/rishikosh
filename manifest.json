@@ -1,0 +1,15 @@
+{
+  "name": "RishiKosha — Digital Gurukul",
+  "short_name": "RishiKosha",
+  "description": "The complete digital Gurukul of Sanatana Dharma",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0D0A07",
+  "theme_color": "#B8972A",
+  "orientation": "any",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["education", "books"],
+  "lang": "en-IN"
+}

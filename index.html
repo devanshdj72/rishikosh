@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#B8972A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="RishiKosha"/>
+<meta name="description" content="The complete digital Gurukul of Sanatana Dharma"/>
+<title>ऋषिकोष · RishiKosha</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0D0A07;--s1:#1E1710;--s2:#2A1F14;
+  --pc:#FAF4E8;--pc2:#F5EDD6;
+  --sf:#C8600A;--sf2:#E8782A;
+  --gd:#B8972A;--gd2:#D4AF3A;
+  --b1:rgba(184,151,42,.2);--b2:rgba(184,151,42,.45);
+  --dv:'Noto Sans Devanagari',sans-serif;
+  --cl:'Cormorant Garamond',serif;
+  --ui:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-behavior:smooth}
+body{font-family:var(--ui);background:var(--ink);color:var(--pc2);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:99;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;padding-top:env(safe-area-inset-top);background:rgba(13,10,7,.96);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--b1)}
+.logo{display:flex;align-items:baseline;gap:8px;cursor:pointer;user-select:none}
+.ld{font-family:var(--dv);font-size:20px;color:var(--gd)}
+.le{font-family:var(--cl);font-size:12px;color:rgba(245,237,214,.32);letter-spacing:.12em}
+.sbtn{display:flex;align-items:center;gap:6px;background:rgba(245,237,214,.05);border:0.5px solid var(--b1);border-radius:20px;padding:7px 13px;cursor:pointer;font-size:11px;color:rgba(245,237,214,.38);font-family:var(--ui)}
+
+/* PAGES */
+main{padding-top:56px;padding-bottom:calc(68px + env(safe-area-inset-bottom));min-height:100dvh}
+.page{display:none;animation:fi .25s ease}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* TAB BAR */
+.tb{position:fixed;bottom:0;left:0;right:0;z-index:99;display:flex;background:rgba(13,10,7,.97);border-top:0.5px solid var(--b1);padding-bottom:env(safe-area-inset-bottom)}
+.t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px 6px;cursor:pointer;border:none;background:none;color:rgba(245,237,214,.28);font-family:var(--ui);font-size:9px;letter-spacing:.04em;gap:3px;transition:color .2s}
+.t.on{color:var(--gd)}
+.t svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* HERO */
+.hero{min-height:calc(100dvh - 124px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(184,151,42,.07) 0%,transparent 65%)}
+.htitle{font-family:var(--dv);font-size:58px;color:var(--gd);line-height:1;text-shadow:0 0 40px rgba(184,151,42,.22);margin-bottom:6px;position:relative;z-index:1}
+.hsub{font-family:var(--cl);font-size:17px;color:rgba(245,237,214,.48);font-style:italic;margin-bottom:4px;position:relative;z-index:1}
+.htags{font-size:10px;color:rgba(245,237,214,.26);letter-spacing:.14em;margin-bottom:24px;position:relative;z-index:1}
+.hbtns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:290px;position:relative;z-index:1}
+
+/* BUTTONS */
+.btn{border:none;border-radius:3px;padding:13px 24px;font-family:var(--ui);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;width:100%;transition:all .2s}
+.bsf{background:var(--sf);color:var(--pc2)}.bsf:hover{background:var(--sf2)}
+.bot{background:transparent;color:rgba(245,237,214,.68);border:0.5px solid var(--b2)}.bot:hover{border-color:var(--gd)}
+.bsm{background:var(--sf);color:var(--pc2);border:none;border-radius:3px;padding:11px 20px;font-family:var(--ui);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:inline-block}
+
+/* STATS */
+.sbar{display:flex;overflow-x:auto;background:rgba(184,151,42,.04);border-top:0.5px solid var(--b1);border-bottom:0.5px solid var(--b1);padding:10px 0;scrollbar-width:none}
+.sbar::-webkit-scrollbar{display:none}
+.sv{flex-shrink:0;padding:0 18px;text-align:center;border-right:0.5px solid var(--b1)}
+.sv:last-child{border-right:none}
+.svv{font-family:var(--cl);font-size:21px;color:var(--gd);line-height:1}
+.svl{font-size:9px;color:rgba(245,237,214,.33);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+/* SECTIONS */
+.sec{padding:20px 14px}
+.eye{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(200,96,10,.8);margin-bottom:3px}
+.stl{font-family:var(--cl);font-size:22px;color:var(--pc2);margin-bottom:13px}
+.sl{background:var(--pc);color:#1A1208}
+.sl .stl{color:#1A1208}.sl .eye{color:var(--sf)}
+
+/* SHLOKA */
+.sc{background:var(--s1);border:0.5px solid var(--b1);border-left:3px solid var(--gd);border-radius:8px;padding:16px;margin-bottom:12px}
+.sd{font-family:var(--dv);font-size:16px;color:var(--gd2);line-height:2;margin-bottom:7px}
+.si{font-family:var(--cl);font-size:13px;font-style:italic;color:rgba(245,237,214,.42);line-height:1.7;margin-bottom:7px}
+.se{font-family:var(--cl);font-size:14px;color:rgba(245,237,214,.73);line-height:1.65;margin-bottom:8px}
+.ss{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);opacity:.6}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card{background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.card:hover,.card:active{border-color:var(--b2)}
+.cl{background:#fff;border:0.5px solid rgba(122,59,30,.12)}
+.ci{font-size:20px;margin-bottom:7px}
+.cdv{font-family:var(--dv);font-size:12px;color:var(--gd);opacity:.7;margin-bottom:2px}
+.ct{font-family:var(--cl);font-size:15px;font-weight:600;color:var(--pc2);margin-bottom:4px}
+.ctd{color:#1A1208}
+.cd{font-size:11px;color:rgba(245,237,214,.38);line-height:1.5}
+.cdd{color:rgba(26,18,8,.5)}
+.cc{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--sf);margin-top:7px}
+
+/* PAGE HEADER */
+.ph{background:var(--s1);border-bottom:0.5px solid var(--b1);padding:16px 14px}
+.phd{font-family:var(--dv);font-size:34px;color:var(--gd);line-height:1}
+.phe{font-family:var(--cl);font-size:17px;color:rgba(245,237,214,.36);font-style:italic;margin-top:2px;margin-bottom:5px}
+.phx{font-size:12px;color:rgba(245,237,214,.4);line-height:1.6}
+
+/* CHIP ROW */
+.cr{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:0.5px solid var(--b1);scrollbar-width:none}
+.cr::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 12px;border-radius:20px;border:0.5px solid var(--b1);background:none;color:rgba(245,237,214,.36);font-size:11px;cursor:pointer;font-family:var(--ui);transition:all .2s}
+.chip.on{background:rgba(184,151,42,.12);border-color:var(--b2);color:var(--gd)}
+
+/* VERSE */
+.vb{padding:16px 14px;border-bottom:0.5px solid var(--b1)}
+.vn{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,237,214,.2);margin-bottom:9px}
+.vd{font-family:var(--dv);font-size:17px;color:var(--gd2);line-height:2;margin-bottom:8px}
+.vi{font-family:var(--cl);font-size:13px;font-style:italic;color:rgba(245,237,214,.36);line-height:1.7;margin-bottom:8px}
+.ve{font-family:var(--cl);font-size:14px;color:rgba(245,237,214,.76);line-height:1.7;margin-bottom:10px}
+.vcl{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,237,214,.2);margin-bottom:5px}
+.vc{background:var(--s1);border-radius:4px;padding:11px;font-family:var(--cl);font-size:13px;color:rgba(245,237,214,.46);font-style:italic;line-height:1.6}
+
+/* ACCORDION */
+.acc{border:0.5px solid var(--b1);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.ah{width:100%;text-align:left;background:var(--s1);border:none;color:rgba(245,237,214,.62);padding:14px 14px;font-family:var(--ui);font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ah:hover{background:var(--s2)}
+.ab{display:none;padding:13px 14px;background:rgba(13,10,7,.4);font-family:var(--cl);font-size:13px;color:rgba(245,237,214,.5);line-height:1.7}
+.acc.op .ab{display:block}
+.acc.op .ar{transform:rotate(90deg)}
+.ar{transition:transform .2s;font-size:13px;color:rgba(245,237,214,.26);flex-shrink:0}
+
+/* CHAT */
+.cw{display:flex;flex-direction:column;height:calc(100dvh - 56px - 68px - env(safe-area-inset-bottom))}
+.cm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.msg{display:flex;gap:9px}
+.mu{flex-direction:row-reverse}
+.av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--dv);font-size:12px;margin-top:2px}
+.ag{background:rgba(200,96,10,.12);border:0.5px solid rgba(200,96,10,.28);color:var(--sf)}
+.au{background:rgba(184,151,42,.08);border:0.5px solid var(--b1);color:var(--gd)}
+.bub{background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:11px 13px;font-family:var(--cl);font-size:14px;color:rgba(245,237,214,.76);line-height:1.7;max-width:calc(100% - 43px)}
+.bubu{background:rgba(200,96,10,.09);border-color:rgba(200,96,10,.22)}
+.stags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.stag{font-size:10px;padding:2px 8px;background:rgba(184,151,42,.05);border:0.5px solid var(--b1);border-radius:20px;color:var(--gd);opacity:.65}
+.cir{padding:9px 12px;border-top:0.5px solid var(--b1);background:var(--s1);display:flex;gap:8px;align-items:flex-end}
+.ci2{flex:1;background:rgba(26,18,8,.5);border:0.5px solid var(--b1);border-radius:8px;padding:10px 12px;font-family:var(--ui);font-size:13px;color:var(--pc2);outline:none;resize:none;line-height:1.5;max-height:100px;min-height:40px}
+.ci2:focus{border-color:var(--b2)}
+.csb{background:var(--sf);border:none;border-radius:4px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.csb svg{width:17px;height:17px;stroke:white;fill:none;stroke-width:2}
+.sq{padding:10px 14px;display:flex;flex-direction:column;gap:5px}
+.sql{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,237,214,.2);margin-bottom:2px}
+.sqb{background:var(--s1);border:0.5px solid var(--b1);border-radius:4px;padding:9px 12px;font-size:12px;color:rgba(245,237,214,.46);cursor:pointer;text-align:left;font-family:var(--ui)}
+.sqb:hover{border-color:var(--b2);color:var(--pc2)}
+.dots{display:flex;gap:4px;padding:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gd);opacity:.35;animation:bk 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bk{0%,60%,100%{opacity:.2;transform:scale(.9)}30%{opacity:1;transform:scale(1.2)}}
+
+/* ALPHABET */
+.ag2{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px}
+.ak{width:50px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--s1);border:0.5px solid var(--b1);border-radius:4px;cursor:pointer;gap:2px}
+.ak.L{background:rgba(184,151,42,.07);border-color:rgba(184,151,42,.32)}
+.ak.C{background:rgba(200,96,10,.09);border-color:rgba(200,96,10,.38)}
+.akd{font-family:var(--dv);font-size:19px;line-height:1}
+.ak.L .akd{color:var(--gd)}.ak.C .akd{color:var(--sf)}
+.ak:not(.L):not(.C) .akd{color:rgba(245,237,214,.18)}
+.akr{font-size:9px;color:rgba(245,237,214,.26)}
+.ak.L .akr{color:rgba(184,151,42,.52)}
+
+/* FLASHCARD */
+.fcs{perspective:1000px;margin:16px}
+.fci{position:relative;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;min-height:190px}
+.fci.fl{transform:rotateY(180deg)}
+.fcf{position:absolute;width:100%;backface-visibility:hidden;background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:190px}
+.fcb{transform:rotateY(180deg);border-color:rgba(184,151,42,.38)}
+.fqd{font-family:var(--dv);font-size:26px;color:var(--gd);line-height:1.4;margin-bottom:7px}
+.fq{font-family:var(--cl);font-size:16px;color:rgba(245,237,214,.76);line-height:1.6}
+.fa{font-family:var(--cl);font-size:18px;color:var(--gd);font-weight:600;margin-bottom:8px}
+.fad{font-family:var(--cl);font-size:12px;color:rgba(245,237,214,.48);line-height:1.6;margin-bottom:7px}
+.fsr{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(184,151,42,.42)}
+.fh{text-align:center;font-size:11px;color:rgba(245,237,214,.2);padding:0 14px 6px}
+.fa2{display:flex;gap:9px;padding:0 14px 14px}
+.fw{flex:1;padding:11px;border-radius:4px;border:0.5px solid rgba(220,60,60,.3);background:rgba(220,60,60,.08);color:rgba(220,100,100,.75);font-size:12px;font-family:var(--ui);cursor:pointer}
+.fr{flex:1;padding:11px;border-radius:4px;border:0.5px solid rgba(60,190,90,.3);background:rgba(60,190,90,.08);color:rgba(80,210,100,.75);font-size:12px;font-family:var(--ui);cursor:pointer}
+.fp{display:flex;gap:3px;padding:0 14px 10px;align-items:center}
+.fpd{width:7px;height:7px;border-radius:50%;background:var(--s1);border:0.5px solid var(--b1)}
+.fpd.ok{background:rgba(60,190,90,.55)}.fpd.no{background:rgba(220,60,60,.5)}.fpd.cur{background:var(--gd)}
+
+/* PANCHANGA */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px}
+.pi{background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:13px}
+.pl{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,237,214,.26);margin-bottom:3px}
+.pld{font-family:var(--dv);font-size:11px;color:var(--gd);opacity:.44;margin-right:4px}
+.pv{font-family:var(--cl);font-size:17px;color:var(--pc2);font-weight:600;margin-bottom:2px}
+.ps{font-size:10px;color:rgba(245,237,214,.3)}
+.svr{display:flex;gap:9px;padding:0 14px 14px}
+.svi{flex:1;background:var(--s1);border:0.5px solid var(--b1);border-radius:4px;padding:11px;text-align:center}
+.sviv{font-family:var(--cl);font-size:19px;color:var(--gd)}
+.svil{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,237,214,.27);margin-top:2px}
+
+/* QUIZ */
+.qo{width:100%;text-align:left;background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:13px 14px;margin-bottom:8px;font-family:var(--cl);font-size:14px;color:rgba(245,237,214,.68);cursor:pointer;display:flex;gap:11px;align-items:flex-start;transition:all .2s}
+.qo:hover{border-color:var(--b2)}
+.qo.qc{border-color:rgba(60,190,90,.6);background:rgba(60,190,90,.07);color:rgba(100,220,120,.88)}
+.qo.qw{border-color:rgba(220,60,60,.5);background:rgba(220,60,60,.06);color:rgba(220,100,100,.78)}
+.qol{width:24px;height:24px;border-radius:50%;border:0.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;opacity:.68}
+.qex{background:var(--s1);border:0.5px solid var(--b1);border-left:3px solid var(--gd);border-radius:8px;padding:13px 14px;margin:0 0 12px;font-family:var(--cl);font-size:13px;color:rgba(245,237,214,.62);line-height:1.7}
+.qs{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--gd);opacity:.48;margin-top:5px}
+
+/* SEARCH */
+.so{display:none;position:fixed;inset:0;z-index:199;background:rgba(13,10,7,.93);backdrop-filter:blur(10px);flex-direction:column}
+.so.op{display:flex}
+.sh{padding:10px;display:flex;gap:8px;align-items:center;border-bottom:0.5px solid var(--b1)}
+.si3{flex:1;background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:10px 13px;font-size:14px;color:var(--pc2);font-family:var(--ui);outline:none}
+.si3:focus{border-color:var(--b2)}
+.sc2{background:none;border:none;color:rgba(245,237,214,.36);font-size:22px;cursor:pointer;padding:6px}
+.sr{flex:1;overflow-y:auto;padding:10px}
+.sres{background:var(--s1);border:0.5px solid var(--b1);border-radius:8px;padding:13px;margin-bottom:7px;cursor:pointer}
+.sres:hover{border-color:var(--b2)}
+.srt{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gd);opacity:.56;margin-bottom:3px}
+.srd{font-family:var(--dv);font-size:13px;color:rgba(184,151,42,.52);margin-bottom:2px}
+.srn{font-family:var(--cl);font-size:14px;font-weight:600;color:var(--pc2);margin-bottom:3px}
+.sre{font-size:11px;color:rgba(245,237,214,.4);line-height:1.5}
+
+/* MISC */
+.badge{display:inline-block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:20px;border:0.5px solid var(--b1);color:rgba(245,237,214,.36)}
+.bg{border-color:rgba(184,151,42,.38);color:var(--gd)}
+.gd{width:100%;height:0.5px;background:linear-gradient(90deg,transparent,var(--gd),transparent);opacity:.24;margin:13px 0}
+.note{font-size:11px;color:rgba(245,237,214,.32);line-height:1.7;padding:13px 14px}
+
+@keyframes rs{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rr{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes pg{0%,100%{opacity:.42}50%{opacity:1}}
+
+@media(min-width:600px){
+  .htitle{font-size:72px}
+  .hbtns{flex-direction:row;max-width:380px}
+  .g2{grid-template-columns:repeat(3,1fr)}
+  .pg{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="go('home')">
+    <span class="ld">ऋषिकोष</span>
+    <span class="le">RishiKosha</span>
+  </div>
+  <button class="sbtn" onclick="openS()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Search
+  </button>
+</nav>
+
+<!-- SEARCH -->
+<div class="so" id="so">
+  <div class="sh">
+    <input class="si3" id="si" placeholder="Search scriptures, verses, concepts..." oninput="doS(this.value)" autocomplete="off"/>
+    <button class="sc2" onclick="closeS()">✕</button>
+  </div>
+  <div class="sr" id="sr"><div style="text-align:center;padding:30px;font-size:12px;color:rgba(245,237,214,.24)">Type to search all content</div></div>
+</div>
+
+<main>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hbg"></div>
+    <div style="position:relative;z-index:1;margin-bottom:14px">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><radialGradient id="mg"><stop offset="0%" stop-color="#B8972A" stop-opacity=".12"/><stop offset="100%" stop-color="#B8972A" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="100" cy="100" r="95" fill="url(#mg)"/>
+        <g transform="translate(100,100)" style="animation:rs 80s linear infinite;transform-origin:0 0">
+          <circle cx="0" cy="0" r="85" fill="none" stroke="rgba(184,151,42,.1)" stroke-width=".5"/>
+          <circle cx="0" cy="0" r="70" fill="none" stroke="rgba(184,151,42,.16)" stroke-width=".5"/>
+          <polygon points="0,-75 64.95,37.5 -64.95,37.5" fill="none" stroke="rgba(184,151,42,.2)" stroke-width=".5"/>
+          <polygon points="0,75 -64.95,-37.5 64.95,-37.5" fill="none" stroke="rgba(184,151,42,.2)" stroke-width=".5"/>
+          <polygon points="0,-60 51.96,30 -51.96,30" fill="none" stroke="rgba(200,96,10,.14)" stroke-width=".5"/>
+          <polygon points="0,60 -51.96,-30 51.96,-30" fill="none" stroke="rgba(200,96,10,.14)" stroke-width=".5"/>
+        </g>
+        <g transform="translate(100,100)" style="animation:rr 100s linear infinite;transform-origin:0 0">
+          <circle cx="0" cy="0" r="40" fill="none" stroke="rgba(184,151,42,.24)" stroke-width=".5"/>
+          <polygon points="0,-36 31.2,18 -31.2,18" fill="none" stroke="rgba(184,151,42,.28)" stroke-width=".5"/>
+          <polygon points="0,36 -31.2,-18 31.2,-18" fill="none" stroke="rgba(184,151,42,.28)" stroke-width=".5"/>
+        </g>
+        <g transform="translate(100,100)" style="animation:pg 3s ease-in-out infinite;transform-origin:0 0">
+          <circle cx="0" cy="0" r="14" fill="rgba(184,151,42,.1)" stroke="rgba(184,151,42,.5)" stroke-width=".5"/>
+          <circle cx="0" cy="0" r="4" fill="#B8972A"/>
+        </g>
+        <text x="100" y="107" text-anchor="middle" font-family="Noto Sans Devanagari,sans-serif" font-size="14" fill="rgba(184,151,42,.7)">ॐ</text>
+      </svg>
+    </div>
+    <div class="htitle">ऋषिकोष</div>
+    <div class="hsub">The Complete Digital Gurukul of Sanatana Dharma</div>
+    <div class="htags">Vedas · Upanishads · Darshanas · Sanskrit · Yoga</div>
+    <div class="hbtns">
+      <button class="btn bsf" onclick="go('scriptures')">Explore Scriptures</button>
+      <button class="btn bot" onclick="go('guru')">✦ Ask AI Guru</button>
+    </div>
+  </div>
+
+  <div class="sbar">
+    <div class="sv"><div class="svv">4</div><div class="svl">Vedas</div></div>
+    <div class="sv"><div class="svv">108+</div><div class="svl">Upanishads</div></div>
+    <div class="sv"><div class="svv">18</div><div class="svl">Puranas</div></div>
+    <div class="sv"><div class="svv">700</div><div class="svl">Gita Verses</div></div>
+    <div class="sv"><div class="svv">6</div><div class="svl">Darshanas</div></div>
+    <div class="sv"><div class="svv">3,976</div><div class="svl">Panini Sutras</div></div>
+  </div>
+
+  <div class="sec" style="background:var(--s1);border-bottom:0.5px solid var(--b1)">
+    <div class="eye">Today's Wisdom</div>
+    <div class="stl" style="font-size:17px">आज का श्लोक</div>
+    <div class="sc">
+      <div class="sd">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br/>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ।।</div>
+      <div class="si">karmaṇy evādhikāras te mā phaleṣu kadācana<br/>mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi</div>
+      <div class="se">You have the right to perform your duties, but never to the fruits of action. Let not the fruits be your motive, nor let your attachment be to inaction.</div>
+      <div class="ss">Bhagavad Gita · 2.47 · Bhishma Parva</div>
+    </div>
+  </div>
+
+  <div class="sec sl">
+    <div class="eye">Knowledge Branches</div>
+    <div class="stl">Explore the Tradition</div>
+    <div class="g2">
+      <div class="card cl" onclick="go('scriptures')"><div class="ci">📜</div><div class="cdv">वेद</div><div class="ct ctd">Vedas &amp; Upanishads</div><div class="cd cdd">4 Vedas · 108+ Upanishads with Sanskrit and commentary</div><div class="cc">Shruti texts →</div></div>
+      <div class="card cl" onclick="go('gita')"><div class="ci">🪷</div><div class="cdv">गीता</div><div class="ct ctd">Bhagavad Gita</div><div class="cd cdd">18 chapters · 700 verses · Shankara commentary</div><div class="cc">18 chapters →</div></div>
+      <div class="card cl" onclick="go('darshanas')"><div class="ci">🔮</div><div class="cdv">दर्शन</div><div class="ct ctd">Six Darshanas</div><div class="cd cdd">Advaita, Dvaita, Yoga, Sankhya, Nyaya, Mimamsa</div><div class="cc">Orthodox schools →</div></div>
+      <div class="card cl" onclick="go('sanskrit')"><div class="ci">क</div><div class="cdv">संस्कृत</div><div class="ct ctd">Sanskrit</div><div class="cd cdd">Alphabet to Panini — 4 structured levels</div><div class="cc">4 levels →</div></div>
+      <div class="card cl" onclick="go('cards')"><div class="ci">🗂</div><div class="cdv">स्मृति</div><div class="ct ctd">Flashcards</div><div class="cd cdd">Sanskrit terms, Gita verses, philosophy</div><div class="cc">Practice →</div></div>
+      <div class="card cl" onclick="go('panchanga')"><div class="ci">🌙</div><div class="cdv">पञ्चाङ्ग</div><div class="ct ctd">Panchanga</div><div class="cd cdd">Today's Tithi, Nakshatra, Vara, Yoga, Karana</div><div class="cc">Live →</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTURES -->
+<div class="page" id="page-scriptures">
+  <div class="ph"><div class="phd">ग्रन्थ</div><div class="phe">Scriptures</div><div class="phx">Primary Sanskrit sources with transliteration, translation, and traditional commentary</div></div>
+  <div class="sec">
+    <div class="eye">Shruti — The Four Vedas</div>
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card" onclick="showV('rigveda')"><div class="cdv">ऋग्वेद</div><div class="ct">Rigveda</div><div class="cd">10,552 mantras · 10 Mandalas</div></div>
+      <div class="card" onclick="showV('yajurveda')"><div class="cdv">यजुर्वेद</div><div class="ct">Yajurveda</div><div class="cd">Sacrificial formulas · Krishna &amp; Shukla</div></div>
+      <div class="card" onclick="showV('samaveda')"><div class="cdv">सामवेद</div><div class="ct">Samaveda</div><div class="cd">1,875 mantras · Melodic Veda</div></div>
+      <div class="card" onclick="showV('atharvaveda')"><div class="cdv">अथर्ववेद</div><div class="ct">Atharvaveda</div><div class="cd">5,987 verses · Philosophy &amp; healing</div></div>
+    </div>
+    <div class="eye">Principal Upanishads</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+      <div class="card" onclick="showU('mandukya')"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="cdv">माण्डूक्य</div><div class="ct">Mandukya Upanishad</div></div><span class="badge bg">12 verses</span></div><div class="cd" style="margin-top:4px">Four states of consciousness · OM · Mahavakya: Ayam Atma Brahma</div></div>
+      <div class="card" onclick="showU('katha')"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="cdv">कठ</div><div class="ct">Katha Upanishad</div></div><span class="badge">119 verses</span></div><div class="cd" style="margin-top:4px">Nachiketa and Yama · Chariot analogy · Shreyas vs Preyas</div></div>
+      <div class="card" onclick="showU('chandogya')"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="cdv">छान्दोग्य</div><div class="ct">Chandogya Upanishad</div></div><span class="badge">628 verses</span></div><div class="cd" style="margin-top:4px">Tat tvam asi · Sarvam Khalvidam Brahma · Samaveda</div></div>
+      <div class="card" onclick="showU('brhadaranyaka')"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="cdv">बृहदारण्यक</div><div class="ct">Brhadaranyaka Upanishad</div></div><span class="badge">438 verses</span></div><div class="cd" style="margin-top:4px">Aham Brahmasmi · Yajnavalkya · Neti Neti · Largest Upanishad</div></div>
+      <div class="card" onclick="showU('isha')"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="cdv">ईश</div><div class="ct">Isha Upanishad</div></div><span class="badge">18 verses</span></div><div class="cd" style="margin-top:4px">Ishavasya idam sarvam · Complete Vedanta essence</div></div>
+    </div>
+    <div class="eye">Itihasa</div>
+    <div class="g2">
+      <div class="card" onclick="go('gita')"><div class="cdv">भगवद्गीता</div><div class="ct">Bhagavad Gita</div><div class="cd">18 chapters · 700 verses · Full explorer</div></div>
+      <div class="card"><div class="cdv">महाभारत</div><div class="ct">Mahabharata</div><div class="cd">100,000 shlokas · 18 Parvas</div><div class="cc">Coming soon</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GITA -->
+<div class="page" id="page-gita">
+  <div class="ph"><div class="phd">भगवद्गीता</div><div class="phe">Bhagavad Gita</div><div class="phx">18 chapters · 700 verses · Bhishma Parva of the Mahabharata</div></div>
+  <div class="cr" id="gnav"></div>
+  <div id="gcontent"></div>
+</div>
+
+<!-- UPANISHAD READER -->
+<div class="page" id="page-up"><div id="upcontent"></div></div>
+
+<!-- VEDA READER -->
+<div class="page" id="page-veda"><div id="vcontent"></div></div>
+
+<!-- DARSHANAS -->
+<div class="page" id="page-darshanas">
+  <div class="ph"><div class="phd">षड् दर्शन</div><div class="phe">Six Darshanas</div><div class="phx">Orthodox schools of Indian philosophy with primary texts and commentaries</div></div>
+  <div class="sec"><div id="dcontent"></div></div>
+</div>
+
+<!-- SANSKRIT -->
+<div class="page" id="page-sanskrit">
+  <div class="ph"><div class="phd">संस्कृत</div><div class="phe">Sanskrit University</div><div class="phx">From Devanagari alphabet to Panini's Ashtadhyayi — 4 levels</div></div>
+  <div class="sec"><div class="eye">Level 1 · Prarambhika · Beginner</div><div class="stl" style="font-size:18px">Varnamala — The Alphabet</div></div>
+  <div id="acontent"></div>
+  <div class="sec" style="padding-top:4px">
+    <div class="gd"></div>
+    <div class="eye">Sandhi · Level 2 Preview</div>
+    <div class="acc" onclick="ta(this)"><div class="ah">Svara Sandhi — Vowel junction <span class="ar">›</span></div><div class="ab"><p style="margin-bottom:8px">Two vowels meeting at a word boundary merge by specific rules.</p><p style="font-family:var(--dv);font-size:16px;color:var(--gd);margin-bottom:4px">राम + इति = रामेति</p><p style="font-size:12px;color:rgba(245,237,214,.36)">a + i → e (guṇa sandhi) · Ashtadhyayi 6.1.87</p></div></div>
+    <div class="acc" onclick="ta(this)"><div class="ah">Visarga Sandhi — Visarga junction <span class="ar">›</span></div><div class="ab"><p style="margin-bottom:8px">The visarga (ḥ) changes before voiced sounds.</p><p style="font-family:var(--dv);font-size:16px;color:var(--gd);margin-bottom:4px">रामः + गच्छति = रामो गच्छति</p><p style="font-size:12px;color:rgba(245,237,214,.36)">aḥ + g → o g · Ashtadhyayi 8.3.15</p></div></div>
+    <div class="acc" onclick="ta(this)"><div class="ah">What is the Ashtadhyayi? <span class="ar">›</span></div><div class="ab">Panini's Ashtadhyayi (~400 BCE) — 3,976 sutras across 8 chapters. The most concise and complete grammar system ever written. Every rule of Sanskrit phonology, morphology, and syntax described with extraordinary brevity.</div></div>
+  </div>
+</div>
+
+<!-- AI GURU -->
+<div class="page" id="page-guru">
+  <div class="cw">
+    <div class="cm" id="cmsg">
+      <div class="msg"><div class="av ag">ग</div><div class="bub"><strong style="font-family:var(--dv);color:var(--gd);font-size:13px">नमस्ते।</strong><br/>I am the RishiKosha AI Guru. I answer only from verified primary sources — Vedas, Upanishads, traditional commentaries. Every answer includes citations.<br/><br/>Ask me anything about Sanatana Dharma, Sanskrit, yoga, or the scriptures.</div></div>
+    </div>
+    <div class="sq" id="sqbox">
+      <div class="sql">Suggested questions</div>
+      <button class="sqb" onclick="useQ(this)">What is the difference between Atman and Brahman?</button>
+      <button class="sqb" onclick="useQ(this)">Explain Maya in Advaita Vedanta</button>
+      <button class="sqb" onclick="useQ(this)">What are the four states of consciousness in Mandukya Upanishad?</button>
+      <button class="sqb" onclick="useQ(this)">How many sutras in Panini's Ashtadhyayi?</button>
+    </div>
+    <div class="cir">
+      <textarea class="ci2" id="cin" placeholder="Ask about any scripture, concept, or tradition..." rows="1" oninput="ar(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
+      <button class="csb" onclick="send()"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="page" id="page-cards">
+  <div class="ph"><div class="phd">स्मृति अभ्यास</div><div class="phe">Flashcards</div><div class="phx">Sanskrit · Gita verses · Philosophy concepts</div></div>
+  <div class="cr" id="dcr">
+    <button class="chip on" onclick="sd('all',this)">All (16)</button>
+    <button class="chip" onclick="sd('sk',this)">Sanskrit</button>
+    <button class="chip" onclick="sd('gi',this)">Gita &amp; Upanishads</button>
+    <button class="chip" onclick="sd('ph',this)">Philosophy</button>
+  </div>
+  <div class="fp" id="fpr"></div>
+  <div class="fcs" onclick="flip()">
+    <div class="fci" id="fci">
+      <div class="fcf" id="ffront"></div>
+      <div class="fcf fcb" id="fback"></div>
+    </div>
+  </div>
+  <div class="fh" id="fhint">Tap card to reveal answer</div>
+  <div class="fa2" id="fax" style="display:none">
+    <button class="fw" onclick="fr(false)">✗ Review again</button>
+    <button class="fr" onclick="fr(true)">✓ Got it</button>
+  </div>
+</div>
+
+<!-- PANCHANGA -->
+<div class="page" id="page-panchanga">
+  <div class="ph"><div class="phd">पञ्चाङ्ग</div><div class="phe">Panchanga · Vedic Calendar</div><div class="phx">Five limbs of Vedic timekeeping — calculated live for today</div></div>
+  <div id="pgcontent"></div>
+</div>
+
+</main>
+
+<div class="tb">
+  <button class="t on" id="t-home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Home</button>
+  <button class="t" id="t-scriptures" onclick="go('scriptures')"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Texts</button>
+  <button class="t" id="t-darshanas" onclick="go('darshanas')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Darshana</button>
+  <button class="t" id="t-guru" onclick="go('guru')"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>AI Guru</button>
+  <button class="t" id="t-cards" onclick="go('cards')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 3v4M8 3v4M2 9h20"/></svg>Practice</button>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const GC=[
+  {n:1,name:"Arjuna Visada Yoga",dev:"अर्जुन विषाद योग",v:47,s:"Arjuna's grief on the battlefield of Kurukshetra — the crisis that opens the Gita"},
+  {n:2,name:"Sankhya Yoga",dev:"सांख्य योग",v:72,s:"Krishna teaches the eternal nature of the soul; the path of nishkama karma-yoga begins"},
+  {n:3,name:"Karma Yoga",dev:"कर्म योग",v:43,s:"Selfless action — performing duty without attachment to results"},
+  {n:4,name:"Jnana Karma Sannyasa Yoga",dev:"ज्ञान कर्म संन्यास योग",v:42,s:"Knowledge, action, and renunciation — the avatara doctrine of Krishna"},
+  {n:5,name:"Karma Sannyasa Yoga",dev:"कर्म संन्यास योग",v:29,s:"Renunciation of action and the nature of self-knowledge in practice"},
+  {n:6,name:"Atma Samyama Yoga",dev:"आत्म संयम योग",v:47,s:"Meditation and self-discipline — the steady mind and the practice of yoga"},
+  {n:7,name:"Jnana Vijnana Yoga",dev:"ज्ञान विज्ञान योग",v:30,s:"Knowledge of Brahman — lower and higher natures of the Divine"},
+  {n:8,name:"Akshara Brahma Yoga",dev:"अक्षर ब्रह्म योग",v:28,s:"The imperishable Absolute — what is remembered at the moment of death"},
+  {n:9,name:"Raja Vidya Yoga",dev:"राज विद्या योग",v:34,s:"The royal knowledge and royal secret of devotion to the Lord"},
+  {n:10,name:"Vibhuti Yoga",dev:"विभूति योग",v:42,s:"Divine manifestations of Krishna throughout creation"},
+  {n:11,name:"Vishvarupa Darshana Yoga",dev:"विश्वरूप दर्शन योग",v:55,s:"The cosmic universal form of Krishna — the total vision"},
+  {n:12,name:"Bhakti Yoga",dev:"भक्ति योग",v:20,s:"The yoga of devotion — qualities of the true devotee"},
+  {n:13,name:"Kshetra Kshetrajna Yoga",dev:"क्षेत्र क्षेत्रज्ञ योग",v:35,s:"The field and the knower of the field — body, soul, and Brahman"},
+  {n:14,name:"Gunatraya Vibhaga Yoga",dev:"गुणत्रय विभाग योग",v:27,s:"The three gunas — sattva, rajas, tamas — and how to transcend them"},
+  {n:15,name:"Purushottama Yoga",dev:"पुरुषोत्तम योग",v:20,s:"The supreme person — the two Purushas and the transcendent Lord"},
+  {n:16,name:"Daivasura Sampad Yoga",dev:"दैवासुर सम्पद् योग",v:24,s:"Divine and demoniac natures — the path to liberation or bondage"},
+  {n:17,name:"Shradhatraya Vibhaga Yoga",dev:"श्रद्धात्रय विभाग योग",v:28,s:"Three types of faith corresponding to the three gunas"},
+  {n:18,name:"Moksha Sannyasa Yoga",dev:"मोक्ष संन्यास योग",v:78,s:"Liberation through renunciation — the final and complete teaching"},
+]
+
+const KV={
+  "2.47":{dev:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ।।",iast:"karmaṇy evādhikāras te mā phaleṣu kadācana\nmā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",eng:"You have the right to perform your duties, but never to the fruits of action. Let not the fruits be your motive, nor let your attachment be to inaction.",com:"Shankara: The right to action belongs to one following karma-yoga, not to one who has realized the Self. Act without attachment to fruit — this is the foundational karma-yoga teaching. Ramanuja: Offer all fruits to Ishvara — this is bhakti expressed as karma-yoga."},
+  "2.20":{dev:"न जायते म्रियते वा कदाचिन्\nनायं भूत्वा भविता वा न भूयः ।\nअजो नित्यः शाश्वतोऽयं पुराणो\nन हन्यते हन्यमाने शरीरे ।।",iast:"na jāyate mriyate vā kadācin\nnāyaṃ bhūtvā bhavitā vā na bhūyaḥ\najo nityaḥ śāśvato 'yaṃ purāṇo\nna hanyate hanyamāne śarīre",eng:"The soul is never born, nor does it die at any time. It has not come into being and will not come into being. It is unborn, eternal, ever-existing, and primeval. It is not slain when the body is slain.",com:"Shankara: The Atman is nitya (eternal) — free from the six modifications: birth, existence, growth, transformation, decline, and death. This verse establishes the immortality of the self."},
+  "4.7":{dev:"यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ।।",iast:"yadā yadā hi dharmasya glānir bhavati bhārata\nabhyutthānam adharmasya tadātmānaṃ sṛjāmy aham",eng:"Whenever and wherever there is a decline in dharma and a rise of irreligion, at that time I manifest myself, O Bharata.",com:"The avatara doctrine — Krishna descends to restore dharmic order. Ramanuja: This establishes the supreme compassion of Ishvara who takes form for the protection of devotees and the maintenance of cosmic order."},
+  "18.66":{dev:"सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।\nअहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ।।",iast:"sarva-dharmān parityajya mām ekaṃ śaraṇaṃ vraja\nahaṃ tvā sarva-pāpebhyo mokṣayiṣyāmi mā śucaḥ",eng:"Abandon all varieties of dharma and simply surrender to Me alone. I shall deliver you from all sinful reactions. Do not fear.",com:"The charama shloka — the final and most essential teaching of the Gita. Madhva: Complete prapatti (surrender) to Vishnu guarantees liberation. The most quoted verse in the Sri Vaishnava and Dvaita traditions."},
+}
+
+const UPS={
+  mandukya:{name:"Mandukya Upanishad",dev:"माण्डूक्य उपनिषद्",veda:"Atharvaveda",v:12,c:"~500–200 BCE",mv:"अयमात्मा ब्रह्म",mve:"This Atman is Brahman",ov:"The shortest principal Upanishad — 12 verses yet considered sufficient for liberation if truly understood. Expounds the four states of consciousness (jagrat, svapna, sushupti, turiya) and the nature of OM.",kv:[
+    {n:"1",dev:"ओमित्येतदक्षरमिदं सर्वं तस्योपव्याख्यानं भूतं भवद्भविष्यदिति सर्वमोंकार एव ।\nयच्चान्यत् त्रिकालातीतं तदप्योंकार एव ।",eng:"AUM — this syllable is all this. All that is past, present, and future — all this is AUM. And what is beyond the three times — that too is only AUM.",n2:"Opening declaration: the entire universe is OM"},
+    {n:"2",dev:"सर्वं ह्येतद् ब्रह्म अयमात्मा ब्रह्म सोऽयमात्मा चतुष्पात् ।",eng:"All this is indeed Brahman. This Atman is Brahman. This same Atman has four quarters.",n2:"The mahavakya — Atman is Brahman"},
+    {n:"7",dev:"नान्तःप्रज्ञं न बहिष्प्रज्ञं... प्रपञ्चोपशमं शान्तं शिवमद्वैतं चतुर्थं मन्यन्ते स आत्मा स विज्ञेयः ।",eng:"Not inwardly conscious, not outwardly conscious, not both-wise conscious... peaceful, auspicious, non-dual — that is the fourth. That is the Atman; that is to be known.",n2:"Turiya — the fourth state beyond all three"},
+  ]},
+  katha:{name:"Katha Upanishad",dev:"कठ उपनिषद्",veda:"Krishna Yajurveda",v:119,c:"~400–200 BCE",mv:null,ov:"Nachiketa visits Yama (Death) and receives the teaching of the eternal self. Features the chariot analogy and the distinction between shreyas (the good) and preyas (the pleasant).",kv:[
+    {n:"1.3.3",dev:"आत्मानं रथिनं विद्धि शरीरं रथमेव तु ।\nबुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च ।।",eng:"Know the Atman as the lord of the chariot; the body as the chariot; the intellect as the charioteer; the mind as the reins.",n2:"The chariot analogy — the classic image of self-mastery"},
+    {n:"1.2.20",dev:"अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितो गुहायाम् ।",eng:"Smaller than the smallest, greater than the greatest, the Atman is hidden in the heart of all beings.",n2:"The paradox of the infinite Atman within the finite"},
+    {n:"2.3.9",dev:"ऋतं पिबन्तौ सुकृतस्य लोके गुहां प्रविष्टौ परमे परार्धे ।",eng:"Two drink the fruit of good deeds in the world — hidden in the cave of the heart in the highest space.",n2:"Jiva and Brahman dwelling in the cave of the heart"},
+  ]},
+  chandogya:{name:"Chandogya Upanishad",dev:"छान्दोग्य उपनिषद्",veda:"Samaveda",v:628,c:"~900–600 BCE",mv:"तत् त्वम् असि",mve:"That thou art",ov:"One of the largest principal Upanishads. Contains 'Tat tvam asi' in Uddalaka's nine-repeated teaching to Shvetaketu, 'Sarvam Khalvidam Brahma', and the foundational Udgitha (OM) meditations.",kv:[
+    {n:"6.8.7",dev:"तत् त्वम् असि श्वेतकेतो ।",eng:"That thou art, Shvetaketu.",n2:"Mahavakya — the identity of the individual self and Brahman (repeated 9 times in the text)"},
+    {n:"3.14.1",dev:"सर्वं खल्विदं ब्रह्म तज्जलानिति शान्त उपासीत ।",eng:"All this is indeed Brahman. From it all come, into it all return, in it all breathe. In quiet, meditate on it as Tajjalan.",n2:"Sarvam Khalvidam Brahma — the universe as Brahman"},
+    {n:"1.1.1",dev:"ओमित्येतदक्षरमुद्गीथमुपासीत ।",eng:"OM — one should meditate on this syllable as the Udgitha (the principal chant).",n2:"Opening — OM as the root sound of all Sama chanting"},
+  ]},
+  brhadaranyaka:{name:"Brhadaranyaka Upanishad",dev:"बृहदारण्यक उपनिषद्",veda:"Shukla Yajurveda",v:438,c:"~900–700 BCE",mv:"अहं ब्रह्मास्मि",mve:"I am Brahman",ov:"The largest and oldest philosophical text in the world. Contains Yajnavalkya's dialogues on the Atman, the neti-neti method, and the Maitreyi dialogue on immortality.",kv:[
+    {n:"1.4.10",dev:"अहं ब्रह्मास्मि ।",eng:"I am Brahman.",n2:"Mahavakya — the direct declaration of Atman-Brahman identity"},
+    {n:"2.3.6",dev:"नेति नेति ।",eng:"Not this, not this.",n2:"Neti-neti — Yajnavalkya's method: all descriptions of Brahman are negated to point to what remains"},
+    {n:"2.4.5",dev:"आत्मा वा अरे द्रष्टव्यः श्रोतव्यो मन्तव्यो निदिध्यासितव्यः ।",eng:"Verily it is the Atman that should be seen, heard, reflected upon, and meditated on.",n2:"Maitreyi dialogue — shravanam, mananam, nididhyasanam — the three stages of Vedantic inquiry"},
+  ]},
+  isha:{name:"Isha Upanishad",dev:"ईश उपनिषद्",veda:"Shukla Yajurveda",v:18,c:"~600–400 BCE",mv:null,ov:"The shortest principal Upanishad — 18 verses containing the complete essence of Vedanta. Reconciles knowledge and action, renunciation and engagement in the world.",kv:[
+    {n:"1",dev:"ईशावास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् ।\nतेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ।।",eng:"All this — whatever exists in this changing universe — should be covered by the Lord. Enjoy what he gives you; do not covet what belongs to others.",n2:"The foundational teaching: renunciation within engagement"},
+    {n:"2",dev:"कुर्वन्नेवेह कर्माणि जिजीविषेच्छतं समाः ।",eng:"Performing action in this world, one should wish to live a hundred years — thus action does not bind a person.",n2:"The reconciliation of action and liberation"},
+    {n:"18",dev:"अग्ने नय सुपथा राये अस्मान् विश्वानि देव वयुनानि विद्वान् ।",eng:"O Agni, lead us by the auspicious path to prosperity. Thou knowest all our deeds. Remove the crooked sin from us.",n2:"The closing prayer — among the oldest Vedic mantras"},
+  ]},
+}
+
+const VD={
+  rigveda:{name:"Rigveda",dev:"ऋग्वेद",m:"10,552",c:"~1500–1200 BCE",priest:"Hotr (invoker)",br:["Shakala (primary surviving)","Bashkala","Ashvalayana","Shankhayana"],ov:"The oldest body of literature in any Indo-European language. 10,552 mantras in 1,028 suktas across 10 mandalas. Hymns to Agni, Indra, Varuna, Soma, and other devas.",hymns:[
+    {ref:"RV 1.1.1",name:"Agni Suktam",dev:"अग्निमीळे पुरोहितम्",v:"अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम् ।\nहोतारं रत्नधातमम् ।।",eng:"I praise Agni, the household priest, the divine minister of the sacrifice, the greatest bestower of treasure.",note:"The very first verse of the Rigveda — and of all Sanskrit literature"},
+    {ref:"RV 3.62.10",name:"Gayatri Mantra",dev:"गायत्री मन्त्र",v:"ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ।।",eng:"We meditate on the glorious light of the divine Savitar. May he inspire our intellect.",note:"Most sacred Vedic mantra — chanted at dawn, noon, and dusk"},
+    {ref:"RV 10.129",name:"Nasadiya Suktam",dev:"नासदीय सूक्त",v:"नासदासीन्नो सदासीत्तदानीं नासीद्रजो नो व्योमा परो यत् ।",eng:"There was neither non-existence nor existence then; neither sky nor heaven beyond. What covered it? Where? Who sheltered it? Was there water, deep and fathomless?",note:"The Hymn of Creation — the profoundest cosmological poem in any ancient literature"},
+  ]},
+  yajurveda:{name:"Yajurveda",dev:"यजुर्वेद",m:"1,975",c:"~1200–800 BCE",priest:"Adhvaryu (performer)",br:["Krishna YV: Taittiriya (primary), Maitrayani, Katha","Shukla YV: Vajasaneyi — Madhyandina and Kanva shakhas"],ov:"The Veda of sacrificial formulas. Unique in mixing verse and prose. The Shukla Yajurveda contains the Shatapatha Brahmana and the Isha and Brhadaranyaka Upanishads.",hymns:[
+    {ref:"IU 1.1",name:"Isha Upanishad Opening",dev:"ईशावास्यमिदं सर्वम्",v:"ईशावास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् ।",eng:"All this — whatever exists in this changing universe — should be covered by the Lord.",note:"40th chapter of the Shukla Yajurveda — the Isha Upanishad"},
+    {ref:"TS — Sri Rudram",name:"Sri Rudram",dev:"श्री रुद्रम्",v:"नमस्ते रुद्र मन्यव उतो त उषसे नमः ।",eng:"Salutations to your wrath O Rudra, and also salutations to your auspiciousness.",note:"Most sacred hymn to Shiva — from the Krishna Yajurveda Taittiriya Samhita"},
+  ]},
+  samaveda:{name:"Samaveda",dev:"सामवेद",m:"1,875",c:"~1200–800 BCE",priest:"Udgatr (singer)",br:["Kauthuma (north India — most studied)","Ranayaniya (Maharashtra)","Jaiminiya (south India)"],ov:"The Veda of melodies — nearly all verses from the Rigveda set to musical notation for Soma sacrifices. The origin of Indian classical music. Krishna says in BG 10.22: 'vedanam samavedosmi'.",hymns:[
+    {ref:"SV 1.1.1",name:"First Saman",dev:"अग्न आयाहि",v:"अग्न आयाहि वीतये गृणानो हव्यदातये ।\nनि होता सत्सि बर्हिषि ।।",eng:"Come Agni to the feast, praised and bearing oblations; sit as the Hotr on the sacred grass.",note:"The first chanted verse of the Samaveda"},
+    {ref:"CU 1.1.1",name:"Udgitha (Chandogya)",dev:"उद्गीथ",v:"ओमित्येतदक्षरमुद्गीथमुपासीत ।",eng:"OM — one should meditate on this syllable as the Udgitha.",note:"The Chandogya Upanishad opens with the teaching on OM as the root of Sama chanting"},
+  ]},
+  atharvaveda:{name:"Atharvaveda",dev:"अथर्ववेद",m:"5,987",c:"~1200–600 BCE",priest:"Brahman (overseer)",br:["Shaunaka (20 books — primary surviving recension)","Paippalada (important south Indian recension)"],ov:"Most diverse Veda — healing mantras, protective charms, philosophical hymns, practical knowledge. Contains the Mundaka, Prashna, and Mandukya Upanishads.",hymns:[
+    {ref:"AV 12.1.1",name:"Prithvi Suktam",dev:"भूमि सूक्त",v:"सत्यं बृहदृतमुग्रं दीक्षा तपो ब्रह्म यज्ञः पृथिवीं धारयन्ति ।",eng:"Truth, cosmic order, initiation, austerity, Brahman, and the sacrifice — these uphold the earth.",note:"63-verse Hymn to Mother Earth — contains 'Mata bhumih putro aham prithivyah'"},
+    {ref:"AV — MU 1.1.1",name:"Mundaka Opening",dev:"मुण्डक उपनिषद्",v:"ब्रह्मा देवानां प्रथमः सम्बभूव विश्वस्य कर्ता भुवनस्य गोप्ता ।",eng:"Brahma arose as the first among the gods, the creator of all, the protector of the world...",note:"Opening of Mundaka Upanishad — the teaching on para (higher) and apara (lower) vidya"},
+  ]},
+}
+
+const DS=[
+  {n:"Advaita Vedanta",dv:"अद्वैत वेदान्त",f:"Shankaracharya · 8th CE",doc:"Brahma satyam jagan mithya jivo brahmaiva naparah",de:"Brahman is real, the world is apparent, the individual self is Brahman",body:"Non-dualism: Brahman alone is the ultimate reality. The apparent multiplicity of the world is due to maya and avidya. Liberation is the recognition of what always was — not a new attainment.",tx:["Brahmasutra Bhashya","Bhagavad Gita Bhashya","Vivekachudamani","Upanishad Bhashyas (10 principal)"],k:[{t:"Maya",d:"Anirvachaniya — neither real (sat) nor unreal (asat); the cosmic power of superimposition making Brahman appear as the many"},{t:"Mithya",d:"Not asat (unreal) but dependent — the world has pragmatic (vyavaharika) but not ultimate (paramarthika) reality"},{t:"Jivanmukti",d:"Liberation while alive — the state of one who has realized Brahman and lives free from avidya, even while the body continues"}]},
+  {n:"Vishishtadvaita",dv:"विशिष्टाद्वैत",f:"Ramanujacharya · 11th CE",doc:"Sharira-shariri bhava — jivas and matter are the body of Brahman",de:"Qualified non-dualism: Brahman (Vishnu) is one, qualified by souls and matter as his body",body:"Brahman (Vishnu) is one but qualified — jivas and matter are real and eternal modes of Brahman's existence. Liberation is the attainment of Vishnu's eternal realm (Vaikuntha) retaining individual identity.",tx:["Sri Bhashya","Bhagavad Gita Bhashya","Vedartha Sangraha","Vedanta Dipa"],k:[{t:"Chit and Achit",d:"Sentient beings (chit) and non-sentient matter (achit) — both real, eternal, and the body of Brahman"},{t:"Prapatti",d:"Surrender to Ishvara — the means of liberation for those unable to practice intense bhakti yoga"},{t:"Vaikuntha",d:"The eternal abode of Vishnu — destination of liberated souls who retain individual identity"}]},
+  {n:"Dvaita Vedanta",dv:"द्वैत वेदान्त",f:"Madhvacharya · 13th CE",doc:"Pancha bheda — five eternal differences between God, souls, and matter",de:"Strict dualism: Vishnu and all else are permanently and really distinct",body:"Five eternal real differences (pancha bheda): Vishnu is absolutely independent (svatantra); jivas and matter are dependent (paratantra). Liberation is eternal service of Vishnu — jivas never merge.",tx:["Brahmasutra Bhashya","Anuvyakhyana","Mahabharata Tatparya Nirnaya","Vishnu Tattva Nirnaya"],k:[{t:"Svatantra / Paratantra",d:"Independent (only Vishnu) vs. dependent (all jivas and matter exist in complete dependence on Vishnu)"},{t:"Tara-tamya",d:"Hierarchy — a graded ontological hierarchy among jivas and among liberated souls (graduated bliss)"},{t:"Bimba-Pratibimba",d:"Original-reflection — jiva is a reflection of Vishnu but eternally distinct; they never merge"}]},
+  {n:"Yoga Darshana",dv:"योग दर्शन",f:"Patanjali · ~200 BCE",doc:"Yogash chitta vritti nirodhah",de:"Yoga is the cessation of the modifications of the mind-field",body:"Accepts Sankhya metaphysics but adds Ishvara. Primarily practical — the eight-limbed (ashtanga) path leading to kaivalya through stilling the modifications of the mind.",tx:["Yoga Sutras (196 sutras)","Vyasa's Yoga Bhashya","Tattvavaisharadi","Yoga Varttika (Vijnana Bhikshu)"],k:[{t:"Chitta Vritti",d:"Modifications of the mind-field — five types: pramana, viparyaya, vikalpa, nidra, smriti. Yoga seeks to still these."},{t:"Samadhi",d:"Complete absorption — samprajnata (with object) and asamprajnata (objectless). The eighth and final limb."},{t:"Kaivalya",d:"Liberation — the absolute independence of Purusha from Prakriti, resting luminously in its own nature"}]},
+  {n:"Sankhya",dv:"सांख्य",f:"Kapila · ~600 BCE",doc:"Vivekakhyati — discriminative knowledge that Purusha is distinct from Prakriti",de:"Dualism of Purusha (consciousness) and Prakriti (matter) — 25 tattvas evolve",body:"Foundational dualism. 25 tattvas evolve from Prakriti under the proximity of Purusha. Liberation comes through discriminative knowledge (vivekakhyati) that one is Purusha, not Prakriti.",tx:["Sankhya Karika (Ishvarakrishna)","Sankhya Pravachana Sutra","Yukti Dipika"],k:[{t:"Purusha",d:"Pure consciousness — multiple, eternal, passive witness; unaffected by Prakriti's evolution"},{t:"Prakriti",d:"Primordial matter — three gunas in equilibrium; evolves 23 tattvas including intellect, ego, mind, 5 elements"},{t:"Triguna",d:"Sattva (clarity), Rajas (activity), Tamas (inertia) — the three qualities underlying all matter"}]},
+  {n:"Nyaya",dv:"न्याय",f:"Gautama · ~6th century BCE",doc:"Pramana — valid means of knowledge are the instruments of correct inquiry",de:"Logic and epistemology — four valid pramanas: pratyaksha, anumana, upamana, shabda",body:"Systematic logic, epistemology, and ontology. Establishes four valid means of knowledge and a five-membered syllogism. Often paired with Vaisheshika's atomic ontology.",tx:["Nyaya Sutras","Vatsyayana Bhashya","Nyaya Varttika (Uddyotakara)","Tatparya Tika"],k:[{t:"Anumana",d:"Inference — five-membered syllogism: pratijna, hetu, udaharana, upanaya, nigamana"},{t:"Pratyaksha",d:"Direct perception — most immediate pramana; nirvikalpa (indeterminate) and savikalpa (determinate)"},{t:"Pramana",d:"Valid means of knowledge — Nyaya accepts four: pratyaksha, anumana, upamana, shabda"}]},
+]
+
+const DECKS={
+  all:[],
+  sk:[
+    {q:"What sound does अ make?",qd:"अ",a:"a (as in 'but' — short, neutral vowel)",ad:"First svara. Most common sound in Sanskrit. Every consonant has inherent 'a'. Related to Latin 'a' in 'aqua'.",src:"Varnamala"},
+    {q:"Transliterate: क",qd:"क",a:"ka",ad:"First consonant — Ka-varga. Velar, unvoiced, unaspirated. Produced at back of throat. Compare: kha (aspirated), ga (voiced).",src:"Varnamala"},
+    {q:"What is Sandhi?",qd:"सन्धि",a:"Phonological junction rules",ad:"Rules governing how sounds change when words meet at boundaries. Three types: Svara, Vyanjana, Visarga. Codified in Panini's Ashtadhyayi.",src:"Ashtadhyayi"},
+    {q:"Sutras in Panini's Ashtadhyayi?",qd:"अष्टाध्यायी",a:"3,976 sutras in 8 adhyayas",ad:"Composed by Panini ~400 BCE. The most concise and complete grammar ever written. Each of 8 chapters has 4 padas (quarters).",src:"Panini · Ashtadhyayi"},
+    {q:"How many vibhaktis (cases) in Sanskrit?",qd:"विभक्तयः",a:"8 vibhaktis",ad:"Prathama (nominative), Dvitiya (accusative), Tritiya (instrumental), Chaturthi (dative), Panchami (ablative), Shashthi (genitive), Saptami (locative), Sambodhana (vocative).",src:"Ashtadhyayi 1.4.14"},
+  ],
+  gi:[
+    {q:"Complete: yogash chitta...",qd:"योगश्चित्त...",a:"vritti nirodhah",ad:"'Yoga is the cessation of the modifications of the mind-field.' Patanjali's technical definition of yoga. (Yoga Sutras 1.2)",src:"Yoga Sutras 1.2"},
+    {q:"What does BG 2.47 teach?",qd:"कर्मण्येवाधिकारस्ते",a:"Karma Yoga — act without attachment to fruit",ad:"'You have right to action only, never to its fruits.' The foundational karma-yoga teaching of the Gita.",src:"Bhagavad Gita 2.47"},
+    {q:"Meaning of 'Tat tvam asi'?",qd:"तत् त्वम् असि",a:"That thou art",ad:"Mahavakya from Chandogya Upanishad 6.8.7. Uddalaka teaches Shvetaketu: the individual self is identical with Brahman. Repeated 9 times.",src:"Chandogya Upanishad 6.8.7"},
+    {q:"Four states of consciousness?",qd:"अवस्था चतुष्टय",a:"Jagrat, Svapna, Sushupti, Turiya",ad:"Waking (A), Dream (U), Deep sleep (M), The Fourth — turiya is the ever-present witness consciousness beyond the three.",src:"Mandukya Upanishad"},
+    {q:"What is 'Aham Brahmasmi'?",qd:"अहं ब्रह्मास्मि",a:"I am Brahman — mahavakya of Brhadaranyaka Upanishad",ad:"1.4.10 — One of the four mahavakyas. The direct declaration of Atman-Brahman identity by the sage Yajnavalkya.",src:"Brhadaranyaka Upanishad 1.4.10"},
+    {q:"What is neti-neti?",qd:"नेति नेति",a:"Not this, not this",ad:"Yajnavalkya's method of negation (BAU 2.3.6). All descriptions of Brahman are negated to point toward what remains when all objects are removed.",src:"Brhadaranyaka Upanishad 2.3.6"},
+  ],
+  ph:[
+    {q:"Advaita's teaching on the world?",qd:"जगन्मिथ्या",a:"Mithya — conventionally real, not ultimately real",ad:"Not asat (unreal) but mithya — dependent reality. Has vyavaharika (pragmatic) but not paramarthika (ultimate) reality. Brahman alone is ultimately sat.",src:"Shankaracharya · Vivekachudamani"},
+    {q:"Pancha Bheda of Dvaita?",qd:"पञ्च भेद",a:"5 eternal differences: Ishvara-jiva, Ishvara-jada, jiva-jiva, jiva-jada, jada-jada",ad:"Madhva's doctrine: all differences are eternally and really distinct. Jivas never merge with Vishnu — eternal service is the highest state.",src:"Madhvacharya · Anuvyakhyana"},
+    {q:"What is sharira-shariri bhava?",qd:"शरीर-शरीरी भाव",a:"Body-soul relationship between world/jivas and Brahman",ad:"Ramanuja's Vishishtadvaita: jivas and matter are the body (sharira) of Brahman who is their inner soul (shariri). Qualified non-dualism.",src:"Ramanuja · Sri Bhashya"},
+    {q:"Six darshana founders?",qd:"षड् दर्शन",a:"Gautama, Kanada, Kapila, Patanjali, Jaimini, Badarayana",ad:"Nyaya (Gautama), Vaisheshika (Kanada), Sankhya (Kapila), Yoga (Patanjali), Mimamsa (Jaimini), Vedanta (Badarayana/Vyasa).",src:"Sarvadarshanasamgraha"},
+    {q:"What is kaivalya?",qd:"कैवल्य",a:"Liberation — absolute independence of Purusha from Prakriti",ad:"The goal of Yoga Darshana (YS 4.34). Achieved through vivekakhyati (discriminative knowledge). Purusha rests luminously in its own nature.",src:"Yoga Sutras 4.34"},
+  ],
+}
+DECKS.all=[...DECKS.sk,...DECKS.gi,...DECKS.ph]
+
+const SIDX=[
+  {t:"Bhagavad Gita 2.47",d:"कर्मण्येवाधिकारस्ते",e:"Right to action, not to fruits — foundational karma-yoga verse",ty:"Verse",p:"gita"},
+  {t:"Tat tvam asi — CU 6.8.7",d:"तत् त्वम् असि",e:"That thou art — mahavakya from Chandogya Upanishad",ty:"Verse",p:"up",a:"chandogya"},
+  {t:"Aham Brahmasmi — BAU 1.4.10",d:"अहं ब्रह्मास्मि",e:"I am Brahman — mahavakya from Brhadaranyaka Upanishad",ty:"Verse",p:"up",a:"brhadaranyaka"},
+  {t:"Gayatri Mantra — RV 3.62.10",d:"गायत्री मन्त्र",e:"We meditate on the glorious light of the divine Savitar",ty:"Mantra",p:"veda",a:"rigveda"},
+  {t:"Mandukya Upanishad",d:"माण्डूक्य उपनिषद्",e:"12 verses — four states of consciousness · OM · Turiya",ty:"Scripture",p:"up",a:"mandukya"},
+  {t:"Katha Upanishad",d:"कठ उपनिषद्",e:"Nachiketa and Yama · Chariot analogy · Shreyas vs Preyas",ty:"Scripture",p:"up",a:"katha"},
+  {t:"Chandogya Upanishad",d:"छान्दोग्य",e:"Tat tvam asi · Sarvam Khalvidam Brahma · Samaveda",ty:"Scripture",p:"up",a:"chandogya"},
+  {t:"Isha Upanishad",d:"ईश उपनिषद्",e:"Ishavasya idam sarvam — All this is the Lord · 18 verses",ty:"Scripture",p:"up",a:"isha"},
+  {t:"Rigveda",d:"ऋग्वेद",e:"Oldest Veda · 10,552 mantras · Agni Suktam · Gayatri · Nasadiya",ty:"Veda",p:"veda",a:"rigveda"},
+  {t:"Samaveda",d:"सामवेद",e:"Veda of melodies · 1,875 mantras · Origin of Indian classical music",ty:"Veda",p:"veda",a:"samaveda"},
+  {t:"Atharvaveda",d:"अथर्ववेद",e:"Most diverse Veda · Healing, philosophy · Contains Mandukya Upanishad",ty:"Veda",p:"veda",a:"atharvaveda"},
+  {t:"Advaita Vedanta",d:"अद्वैत",e:"Brahman alone is real · World is mithya · Shankaracharya · 8th CE",ty:"Darshana",p:"darshanas"},
+  {t:"Vishishtadvaita",d:"विशिष्टाद्वैत",e:"Qualified non-dualism · Jivas as body of Brahman · Ramanuja",ty:"Darshana",p:"darshanas"},
+  {t:"Dvaita Vedanta",d:"द्वैत",e:"Strict dualism · Pancha bheda · Madhvacharya · 13th CE",ty:"Darshana",p:"darshanas"},
+  {t:"Yoga Darshana",d:"योग दर्शन",e:"Chitta vritti nirodhah · Patanjali · 196 sutras · 8 limbs",ty:"Darshana",p:"darshanas"},
+  {t:"Dharma",d:"धर्म",e:"Cosmic order, right conduct, duty. From root 'dhr' — to hold and sustain",ty:"Concept",p:"guru"},
+  {t:"Atman",d:"आत्मन्",e:"Individual self, soul, witnessing consciousness. In Advaita: identical with Brahman",ty:"Concept",p:"guru"},
+  {t:"Brahman",d:"ब्रह्मन्",e:"The Absolute — sat, chit, ananda. Ultimate reality in all Vedanta schools",ty:"Concept",p:"guru"},
+  {t:"Maya",d:"माया",e:"Cosmic creative power. In Advaita: anirvachaniya — neither real nor unreal",ty:"Concept",p:"darshanas"},
+  {t:"Bhagavad Gita — All 18 Chapters",d:"भगवद्गीता",e:"Complete chapter index with key verses and Shankara commentary",ty:"Scripture",p:"gita"},
+  {t:"Panchanga — Today's Vedic Calendar",d:"पञ्चाङ्ग",e:"Live calculation of Tithi, Nakshatra, Vara, Yoga, Karana",ty:"Tool",p:"panchanga"},
+  {t:"Sanskrit Alphabet — Varnamala",d:"वर्णमाला",e:"All 52 aksharas with romanization — svaras, vargas, conjuncts",ty:"Learn",p:"sanskrit"},
+]
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let cp='home', gc=1, dk='all', fca=[], fi=0, ff=false, fres=[], ch=[]
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function go(id,arg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  document.querySelectorAll('.t').forEach(t=>t.classList.remove('on'))
+  const pg=document.getElementById('page-'+id)
+  if(pg){pg.classList.add('active');window.scrollTo(0,0)}
+  const tb=document.getElementById('t-'+id)
+  if(tb)tb.classList.add('on')
+  cp=id
+  if(id==='gita')rGita()
+  if(id==='darshanas')rDarshanas()
+  if(id==='sanskrit')rAlpha()
+  if(id==='cards')iFC()
+  if(id==='panchanga')rPG()
+  if(id==='up'&&arg)rUP(arg)
+  if(id==='veda'&&arg)rVD(arg)
+}
+function showU(s){go('up',s)}
+function showV(s){go('veda',s)}
+
+// ── GITA ──────────────────────────────────────────────────────────────────────
+function rGita(){
+  document.getElementById('gnav').innerHTML=GC.map(c=>`<button class="chip${c.n===gc?' on':''}" onclick="sGC(${c.n},this)">Ch ${c.n}</button>`).join('')
+  rGC(gc)
+}
+function sGC(n,btn){gc=n;document.querySelectorAll('#gnav .chip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');rGC(n)}
+function rGC(n){
+  const ch2=GC[n-1]
+  const vs=Object.entries(KV).filter(([k])=>k.startsWith(n+'.'))
+  let h=`<div style="padding:16px 14px;background:var(--s1);border-bottom:0.5px solid var(--b1)"><div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,237,214,.22);margin-bottom:3px">Chapter ${n} · ${ch2.v} verses</div><div style="font-family:var(--dv);font-size:20px;color:var(--gd);margin-bottom:2px">${ch2.dev}</div><div style="font-family:var(--cl);font-size:16px;color:rgba(245,237,214,.78)">${ch2.name}</div><div style="font-size:12px;color:rgba(245,237,214,.4);margin-top:5px;line-height:1.6">${ch2.s}</div></div>`
+  if(vs.length){vs.forEach(([ref,v])=>{h+=`<div class="vb"><div class="vn">BG ${ref}</div><div class="vd">${v.dev.replace(/\n/g,'<br/>')}</div><div class="vi">${v.iast.replace(/\n/g,'<br/>')}</div><div class="ve">${v.eng}</div><div class="vcl">Commentary</div><div class="vc">${v.com}</div></div>`})}
+  else{h+=`<div style="padding:18px 14px"><div style="font-family:var(--cl);font-size:14px;color:rgba(245,237,214,.46);line-height:1.7">Chapter ${n} contains ${ch2.v} verses on ${ch2.name}. Full text with commentary is being compiled. Ask the AI Guru to explore any teaching from this chapter.</div><div style="margin-top:14px"><button class="bsm" onclick="go('guru');setTimeout(()=>{document.getElementById('cin').value='Explain the key teaching of Bhagavad Gita Chapter ${n} — ${ch2.name}';send()},100)">Ask AI Guru →</button></div></div>`}
+  document.getElementById('gcontent').innerHTML=h
+}
+
+// ── UPANISHADS ────────────────────────────────────────────────────────────────
+function rUP(slug){
+  const u=UPS[slug]
+  if(!u){document.getElementById('upcontent').innerHTML='<div style="padding:20px">Not found</div>';return}
+  let h=`<div class="ph">${u.mv?`<div style="display:inline-block;border:0.5px solid var(--b1);border-radius:3px;padding:5px 11px;margin-bottom:10px"><span style="font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:rgba(184,151,42,.52)">Mahavakya · </span><span style="font-family:var(--dv);color:var(--gd)">${u.mv}</span></div>`:''}
+    <div class="phd">${u.dev}</div><div class="phe">${u.name}</div>
+    <div style="display:flex;gap:7px;margin-top:7px;flex-wrap:wrap"><span class="badge bg">${u.veda}</span><span class="badge">${u.v} verses</span><span class="badge">${u.c}</span></div>
+    <div class="phx" style="margin-top:7px">${u.ov}</div></div>
+  <div class="sec"><div class="eye">Key Verses</div>`
+  u.kv.forEach(v=>{h+=`<div style="margin-bottom:20px"><div class="sc"><div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,237,214,.2);margin-bottom:8px">${u.name} · ${v.n}</div><div class="sd">${v.dev}</div><div class="se">${v.eng}</div><div style="font-size:10px;color:rgba(245,237,214,.26);font-style:italic;margin-top:5px">${v.n2}</div></div></div>`})
+  h+=`</div>`
+  document.getElementById('upcontent').innerHTML=h
+}
+
+// ── VEDAS ─────────────────────────────────────────────────────────────────────
+function rVD(slug){
+  const v=VD[slug]
+  if(!v)return
+  let h=`<div class="ph"><div class="phd">${v.dev}</div><div class="phe">${v.name}</div>
+    <div style="display:flex;gap:7px;margin-top:7px;flex-wrap:wrap"><span class="badge bg">${v.m} mantras</span><span class="badge">${v.c}</span><span class="badge">Priest: ${v.priest}</span></div>
+    <div class="phx" style="margin-top:7px">${v.ov}</div></div>
+  <div class="sec"><div class="eye">Shakhas (Branches)</div>
+    ${v.br.map(b=>`<div style="font-size:12px;color:rgba(245,237,214,.46);padding:5px 0;border-bottom:0.5px solid var(--b1)">${b}</div>`).join('')}
+    <div class="gd"></div><div class="eye">Famous Hymns</div>`
+  v.hymns.forEach(h2=>{h+=`<div style="margin-bottom:18px"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px"><span style="font-family:var(--dv);font-size:15px;color:var(--gd)">${h2.dev}</span><span style="font-family:var(--cl);font-size:14px;color:rgba(245,237,214,.68)">${h2.name}</span><span style="font-size:10px;color:rgba(245,237,214,.26)">${h2.ref}</span></div><div class="sc"><div class="sd">${h2.v}</div><div class="se">${h2.eng}</div><div style="font-size:10px;color:rgba(245,237,214,.26);font-style:italic;margin-top:5px">${h2.note}</div></div></div>`})
+  h+=`</div>`
+  document.getElementById('vcontent').innerHTML=h
+}
+
+// ── DARSHANAS ─────────────────────────────────────────────────────────────────
+function rDarshanas(){
+  document.getElementById('dcontent').innerHTML=DS.map(d=>`
+    <div class="acc" onclick="ta(this)" style="margin-bottom:10px">
+      <div class="ah" style="padding:15px">
+        <div style="min-width:0">
+          <div style="font-family:var(--dv);font-size:13px;color:var(--gd);opacity:.68;margin-bottom:2px">${d.dv}</div>
+          <div style="font-family:var(--cl);font-size:16px;font-weight:600">${d.n}</div>
+          <div style="font-size:10px;color:rgba(245,237,214,.3);margin-top:2px">${d.f}</div>
+        </div>
+        <span class="ar" style="font-size:15px;margin-left:10px">›</span>
+      </div>
+      <div class="ab">
+        <div style="background:rgba(184,151,42,.06);border-left:2px solid var(--gd);padding:10px 12px;border-radius:0 3px 3px 0;margin-bottom:12px">
+          <div style="font-family:var(--dv);font-size:14px;color:var(--gd);margin-bottom:3px">${d.doc}</div>
+          <div style="font-size:12px;color:rgba(245,237,214,.52);font-style:italic">${d.de}</div>
+        </div>
+        <p style="margin-bottom:12px;font-size:13px">${d.body}</p>
+        <div style="font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,237,214,.2);margin-bottom:7px">Key Concepts</div>
+        ${d.k.map(c=>`<div style="margin-bottom:8px"><span style="color:var(--gd);font-size:13px">${c.t} — </span><span style="font-size:12px">${c.d}</span></div>`).join('')}
+        <div style="margin-top:11px;padding-top:11px;border-top:0.5px solid var(--b1)">
+          <div style="font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:rgba(245,237,214,.2);margin-bottom:5px">Primary Texts</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px">${d.tx.map(t=>`<span class="badge">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>`).join('')
+}
+
+// ── ALPHABET ──────────────────────────────────────────────────────────────────
+function rAlpha(){
+  const G=[
+    {l:"Svaras · Vowels",a:[{c:"अ",r:"a",L:1},{c:"आ",r:"ā",L:1},{c:"इ",r:"i",L:1},{c:"ई",r:"ī",L:1},{c:"उ",r:"u",L:1},{c:"ऊ",r:"ū",L:1},{c:"ऋ",r:"ṛ",L:1},{c:"ए",r:"e",L:1},{c:"ऐ",r:"ai",L:1},{c:"ओ",r:"o",L:1},{c:"औ",r:"au",L:1},{c:"अं",r:"aṃ",L:1}]},
+    {l:"Ka-varga · Velar",a:[{c:"क",r:"ka",L:1},{c:"ख",r:"kha",L:1},{c:"ग",r:"ga",L:1},{c:"घ",r:"gha",L:1},{c:"ङ",r:"ṅa",L:1}]},
+    {l:"Ca-varga · Palatal",a:[{c:"च",r:"ca",L:1},{c:"छ",r:"cha",L:1},{c:"ज",r:"ja",L:1},{c:"झ",r:"jha",L:1},{c:"ञ",r:"ña",L:1}]},
+    {l:"Ṭa-varga · Retroflex",a:[{c:"ट",r:"ṭa",L:1},{c:"ठ",r:"ṭha",L:1},{c:"ड",r:"ḍa",L:1},{c:"ढ",r:"ḍha",L:1},{c:"ण",r:"ṇa",L:1}]},
+    {l:"Ta-varga · Dental",a:[{c:"त",r:"ta",L:1},{c:"थ",r:"tha",L:1},{c:"द",r:"da",L:1},{c:"ध",r:"dha",L:1},{c:"न",r:"na",L:1}]},
+    {l:"Pa-varga · Labial",a:[{c:"प",r:"pa",L:1},{c:"फ",r:"pha",L:1},{c:"ब",r:"ba",L:1},{c:"भ",r:"bha",L:1},{c:"म",r:"ma",L:1}]},
+    {l:"Antaḥstha · Semivowels",a:[{c:"य",r:"ya",L:1},{c:"र",r:"ra",L:1},{c:"ल",r:"la",L:1},{c:"व",r:"va",L:1}]},
+    {l:"Ūṣma · Sibilants",a:[{c:"श",r:"śa",L:1},{c:"ष",r:"ṣa",L:1},{c:"स",r:"sa",L:1},{c:"ह",r:"ha",L:1}]},
+    {l:"Conjuncts · Saṃyuktākṣara",a:[{c:"क्ष",r:"kṣa",C:1},{c:"ज्ञ",r:"jña"},{c:"त्र",r:"tra"},{c:"श्र",r:"śra"}]},
+  ]
+  document.getElementById('acontent').innerHTML=G.map(g=>`
+    <div style="margin-bottom:18px">
+      <div style="font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,237,214,.26);margin-bottom:7px;padding:0 14px">${g.l}</div>
+      <div class="ag2">${g.a.map(a=>`<div class="ak${a.L?' L':a.C?' C':''}"><span class="akd">${a.c}</span><span class="akr">${a.r}</span></div>`).join('')}</div>
+    </div>`).join('')
+}
+
+// ── FLASHCARDS ────────────────────────────────────────────────────────────────
+function iFC(){
+  fca=[...DECKS[dk]].sort(()=>Math.random()-.5)
+  fi=0;ff=false;fres=[]
+  rFC()
+}
+function sd(d,btn){dk=d;document.querySelectorAll('#dcr .chip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');iFC()}
+function rFC(){
+  const c=fca[fi]
+  if(!c)return
+  document.getElementById('fci').classList.remove('fl')
+  ff=false
+  document.getElementById('ffront').innerHTML=`${c.qd?`<div class="fqd">${c.qd}</div>`:''}<div class="fq">${c.q}</div>`
+  document.getElementById('fback').innerHTML=`<div class="fa">${c.a}</div>${c.ad?`<div class="fad">${c.ad}</div>`:''}${c.src?`<div class="fsr">${c.src}</div>`:''}`
+  const pg=document.getElementById('fpr')
+  pg.innerHTML=fca.map((_,i)=>`<div class="fpd${i<fi?(fres[i]?' ok':' no'):i===fi?' cur':''}"></div>`).join('')+`<span style="font-size:11px;color:rgba(245,237,214,.27);margin-left:7px">${fi+1}/${fca.length}</span>`
+  document.getElementById('fhint').style.display='block'
+  document.getElementById('fax').style.display='none'
+}
+function flip(){
+  if(!ff){document.getElementById('fci').classList.add('fl');ff=true;document.getElementById('fhint').style.display='none';document.getElementById('fax').style.display='flex'}
+}
+function fr(ok){
+  fres[fi]=ok;fi++
+  if(fi>=fca.length){
+    const s=fres.filter(Boolean).length
+    document.querySelector('#page-cards .fcs').innerHTML=`<div style="text-align:center;padding:28px 14px"><div style="font-family:var(--dv);font-size:50px;color:var(--gd);margin-bottom:10px">साधु</div><div style="font-family:var(--cl);font-size:20px;color:var(--pc2);margin-bottom:6px">Session Complete!</div><div style="font-family:var(--cl);font-size:30px;color:var(--gd);margin:14px 0">${s} / ${fca.length}</div><div style="font-size:13px;color:rgba(245,237,214,.42);margin-bottom:20px">${s===fca.length?'Perfect — excellent scholarship!':s>=fca.length*.7?'Well done! Keep studying.':'Review and try again.'}</div><button class="bsm" onclick="iFC()">Study Again</button></div>`
+  }else rFC()
+}
+
+// ── PANCHANGA ─────────────────────────────────────────────────────────────────
+function rPG(){
+  const n=new Date()
+  const ti=gTi(n),nk=gNk(n),vr=gVr(n),yg=gYg(n),kr=gKr(gTi(n).num),ms=gMs(n)
+  const sv=n.getFullYear()+56,sh=n.getFullYear()-78
+  const MN=["January","February","March","April","May","June","July","August","September","October","November","December"]
+  document.getElementById('pgcontent').innerHTML=`
+    <div style="padding:10px 14px;background:var(--s1);border-bottom:0.5px solid var(--b1);font-size:12px;color:rgba(245,237,214,.42)">${MN[n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}</div>
+    <div class="pg">
+      <div class="pi"><div class="pl"><span class="pld">तिथि</span>Tithi</div><div class="pv">${ti.name}</div><div class="ps">${ti.pak} Paksha</div></div>
+      <div class="pi"><div class="pl"><span class="pld">नक्षत्र</span>Nakshatra</div><div class="pv">${nk.name}</div><div class="ps">Pada ${nk.pada} · ${nk.deity}</div></div>
+      <div class="pi"><div class="pl"><span class="pld">वार</span>Vara</div><div class="pv">${vr.name}</div><div class="ps">${vr.deity}</div></div>
+      <div class="pi"><div class="pl"><span class="pld">योग</span>Yoga</div><div class="pv">${yg}</div><div class="ps">Luni-solar combination</div></div>
+      <div class="pi"><div class="pl"><span class="pld">करण</span>Karana</div><div class="pv">${kr}</div><div class="ps">Half-tithi unit</div></div>
+      <div class="pi"><div class="pl"><span class="pld">मास</span>Masa</div><div class="pv">${ms.name}</div><div class="ps">Vedic month ${ms.n}</div></div>
+    </div>
+    <div class="svr">
+      <div class="svi"><div class="sviv">${sv}</div><div class="svil">Vikrama Samvat</div></div>
+      <div class="svi"><div class="sviv">${sh}</div><div class="svil">Shaka Samvat</div></div>
+    </div>
+    <div class="note">The five elements of Vedic timekeeping — Tithi, Nakshatra, Vara, Yoga, and Karana — constitute the Panchanga. Calculations are approximate; for precise Panchanga consult an authoritative publication or qualified Jyotishi.</div>`
+}
+function gTi(d){
+  const ref=new Date("2024-01-11T11:57:00Z"),cyc=29.53058867
+  const pos=((d-ref)/86400000%cyc+cyc)%cyc,n=Math.floor(pos/(cyc/30))+1
+  const nm=["Pratipada","Dvitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dvadashi","Trayodashi","Chaturdashi","Purnima/Amavasya"]
+  return{num:n<=15?n:n-15,name:nm[(n<=15?n:n-15)-1]||"Purnima",pak:n<=15?"Shukla":"Krishna"}
+}
+function gNk(d){
+  const ns=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishtha","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"]
+  const dt=["Ashvins","Yama","Agni","Brahma","Soma","Rudra","Aditi","Brihaspati","Nagas","Pitrus","Bhaga","Aryaman","Savitar","Tvashtar","Vayu","Indra-Agni","Mitra","Indra","Nirrti","Apas","Vishvedevas","Vishnu","Ashta Vasus","Varuna","Aja Ekapada","Ahir Budhanya","Pushan"]
+  const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000),i=Math.floor((doy*27/354+3)%27)
+  return{num:i+1,name:ns[i],deity:dt[i],pada:Math.floor(doy%4)+1}
+}
+function gVr(d){return[{name:"Ravivara",deity:"Surya (Sun)"},{name:"Somavara",deity:"Chandra (Moon)"},{name:"Mangalavara",deity:"Mangala (Mars)"},{name:"Budhavara",deity:"Budha (Mercury)"},{name:"Guruvara",deity:"Brihaspati (Jupiter)"},{name:"Shukravara",deity:"Shukra (Venus)"},{name:"Shanivara",deity:"Shani (Saturn)"}][d.getDay()]}
+function gMs(d){const m=["Chaitra","Vaishakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashvina","Kartika","Margashirsha","Pausha","Magha","Phalguna"],i=(d.getMonth()+9)%12;return{name:m[i],n:i+1}}
+function gYg(d){return["Vishkambha","Priti","Ayushman","Saubhagya","Shobhana","Atiganda","Sukarman","Dhriti","Shula","Ganda","Vriddhi","Dhruva","Vyaghata","Harshana","Vajra","Siddhi","Vyatipata","Variyana","Parigha","Shiva","Siddha","Sadhya","Shubha","Shukla","Brahma","Indra","Vaidhriti"][Math.floor(d/86400000)%27]}
+function gKr(n){return["Bava","Balava","Kaulava","Taitula","Garaja","Vanija","Vishti"][n%7]}
+
+// ── AI GURU ───────────────────────────────────────────────────────────────────
+function ar(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px'}
+function useQ(btn){document.getElementById('cin').value=btn.textContent;document.getElementById('sqbox').style.display='none';send()}
+
+async function send(){
+  const inp=document.getElementById('cin')
+  const q=inp.value.trim()
+  if(!q)return
+  inp.value='';inp.style.height='auto'
+  document.getElementById('sqbox').style.display='none'
+  addM('user',q,[])
+  ch.push({role:'user',content:q})
+  const tid=addT()
+  try{
+    const key=window.ANTHROPIC_KEY||''
+    if(!key){
+      rmT(tid)
+      addM('guru','To enable the AI Guru:\n\n1. Get a free key at console.anthropic.com\n2. Open browser console (F12)\n3. Type: window.ANTHROPIC_KEY = "sk-ant-your-key"\n4. Press Enter\n\nOr add it permanently to index.html before pushing to GitHub.',[])
+      return
+    }
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',max_tokens:900,
+        system:'You are the RishiKosha AI Guru. Answer ONLY from verified primary sources: Vedas, Upanishads, Bhagavad Gita, Ramayana, Mahabharata, and commentaries by Shankaracharya, Ramanuja, Madhva, etc. Always cite sources. Never fabricate verses. Return valid JSON only — no markdown, no code blocks: {"answer":"...","sources":["ref1","ref2"],"uncertain":false}',
+        messages:ch.slice(-8)
+      })
+    })
+    rmT(tid)
+    if(!res.ok)throw new Error('HTTP '+res.status)
+    const data=await res.json()
+    const raw=data.content?.[0]?.text||''
+    let ans=raw,srcs=[]
+    try{const m=raw.match(/\{[\s\S]*\}/);if(m){const p=JSON.parse(m[0]);ans=p.answer||raw;srcs=p.sources||[]}}catch(e){}
+    addM('guru',ans,srcs)
+    ch.push({role:'assistant',content:ans})
+  }catch(e){
+    rmT(tid)
+    addM('guru','Unable to connect. Check that your ANTHROPIC_KEY is valid and try again.',[])
+  }
+}
+
+function addM(role,text,srcs){
+  const box=document.getElementById('cmsg')
+  const d=document.createElement('div')
+  d.className='msg'+(role==='user'?' mu':'')
+  d.innerHTML=`<div class="av ${role==='guru'?'ag':'au'}">${role==='guru'?'ग':'?'}</div><div class="bub${role==='user'?' bubu':''}">${text.replace(/\n/g,'<br/>')}${srcs&&srcs.length?`<div class="stags">${srcs.map(s=>`<span class="stag">${s}</span>`).join('')}</div>`:''}</div>`
+  box.appendChild(d);box.scrollTop=box.scrollHeight
+}
+function addT(){
+  const box=document.getElementById('cmsg'),id='t'+Date.now()
+  const d=document.createElement('div')
+  d.className='msg';d.id=id
+  d.innerHTML='<div class="av ag">ग</div><div class="bub"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>'
+  box.appendChild(d);box.scrollTop=box.scrollHeight
+  return id
+}
+function rmT(id){const el=document.getElementById(id);if(el)el.remove()}
+
+// ── SEARCH ────────────────────────────────────────────────────────────────────
+function openS(){document.getElementById('so').classList.add('op');setTimeout(()=>document.getElementById('si').focus(),80)}
+function closeS(){document.getElementById('so').classList.remove('op');document.getElementById('si').value='';document.getElementById('sr').innerHTML='<div style="text-align:center;padding:30px;font-size:12px;color:rgba(245,237,214,.24)">Type to search all content</div>'}
+
+function doS(q){
+  const box=document.getElementById('sr')
+  if(!q.trim()){box.innerHTML='<div style="text-align:center;padding:24px;font-size:12px;color:rgba(245,237,214,.24)">Type to search</div>';return}
+  const ql=q.toLowerCase()
+  const rs=SIDX.filter(r=>r.t.toLowerCase().includes(ql)||(r.d&&r.d.includes(q))||r.e.toLowerCase().includes(ql)||r.ty.toLowerCase().includes(ql))
+  if(!rs.length){box.innerHTML=`<div style="text-align:center;padding:28px"><div style="font-family:var(--dv);font-size:40px;color:rgba(184,151,42,.14);margin-bottom:10px">?</div><div style="font-size:13px;color:rgba(245,237,214,.34)">No results for "${q}"</div></div>`;return}
+  box.innerHTML=rs.map(r=>`<div class="sres" onclick="closeS();go('${r.p}'${r.a?`,'${r.a}'`:''})">${r.d?`<div class="srd">${r.d}</div>`:''}<div class="srt">${r.ty}</div><div class="srn">${r.t}</div><div class="sre">${r.e}</div></div>`).join('')
+}
+
+// ── MISC ──────────────────────────────────────────────────────────────────────
+function ta(el){el.classList.toggle('op')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()})
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
+</script>
+</body>
+</html>
